@@ -369,14 +369,7 @@ h1 em { font-style: italic; font-weight: 400; }
   .spirit-grid { grid-template-columns: 1.05fr .95fr; }
 }
 .prose p { max-width: 38rem; color: var(--umber); margin-bottom: 1.25rem; }
-.prose p:first-of-type::first-letter {
-  font-family: var(--display);
-  font-size: 4.1rem;
-  line-height: .8;
-  float: left;
-  padding: .3rem .6rem 0 0;
-  color: var(--terra);
-}
+.prose p.kicker, .rsvp-intro p.kicker { color: var(--terra); }
 .signoff { font-family: var(--display); font-style: italic; font-size: 1.5rem; color: var(--ink) !important; margin-top: 2rem; }
 
 .pull {
@@ -411,7 +404,7 @@ h1 em { font-style: italic; font-weight: 400; }
   color: var(--umber);
   margin-bottom: 1rem;
 }
-.count-row { display: flex; gap: clamp(1.25rem, 5vw, 2.5rem); }
+.count-row { display: flex; gap: clamp(.9rem, 4vw, 2.5rem); }
 .count-cell { text-align: left; }
 .count-num {
   display: block;
@@ -430,6 +423,11 @@ h1 em { font-style: italic; font-weight: 400; }
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--umber);
+}
+@media (max-width: 400px) {
+  .count-row { gap: .7rem; }
+  .count-num { font-size: 2.5rem; min-width: 2ch; }
+  .count-unit { font-size: .6875rem; letter-spacing: .06em; }
 }
 .count-done { font-family: var(--display); font-style: italic; font-size: 1.75rem; }
 
@@ -594,9 +592,9 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
   transition: background-color .45s var(--ease);
 }
 .tick svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tick path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s var(--ease) .08s; }
+.tick path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .5s var(--ease) .08s; }
 .choice input:checked + .card .tick { background: var(--linen); color: var(--terra); border-color: var(--linen); }
-.choice input:checked + .card .tick path { stroke-dashoffset: 0; }
+.choice input:checked + .card .tick path { stroke-dashoffset: 0; opacity: 1; }
 
 .collapse-inner { min-height: 0; overflow: hidden; padding: 6px; margin: -6px; }
 
@@ -862,11 +860,12 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
         </figure>
 
         <div class="countdown reveal" style="--d:200" role="group" aria-label="Time remaining until sunset on April 21, 2027">
-          <p class="countdown-label">Until the evening begins</p>
+          <p class="countdown-label">Until the evening begins · Melbourne time</p>
           <div class="count-row" id="countRow">
             <div class="count-cell"><span class="count-num" id="cd-d">--</span><span class="count-unit">Days</span></div>
             <div class="count-cell"><span class="count-num" id="cd-h">--</span><span class="count-unit">Hours</span></div>
             <div class="count-cell"><span class="count-num" id="cd-m">--</span><span class="count-unit">Minutes</span></div>
+            <div class="count-cell"><span class="count-num" id="cd-s">--</span><span class="count-unit">Seconds</span></div>
           </div>
           <p class="count-done" id="countDone" hidden></p>
         </div>
@@ -891,7 +890,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
           <div class="acc-panel open" id="acc1" role="region" aria-labelledby="acc1-btn">
             <div class="acc-inner"><div class="acc-body">
               <dl class="times">
-                <div><dt>Arrive after</dt><dd>3:00 pm</dd></div>
+                <div><dt>Arrive after</dt><dd>5:00 pm</dd></div>
                 <div><dt>Sunset</dt><dd>5:45 pm</dd></div>
                 <div><dt>Meal begins</dt><dd>6:00 pm</dd></div>
               </dl>
@@ -921,7 +920,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
           </button></h3>
           <div class="acc-panel" id="acc3" role="region" aria-labelledby="acc3-btn" inert>
             <div class="acc-inner"><div class="acc-body">
-              <p>The menu is still to be announced, but everything will be provided. Bring yourselves and a good appetite.</p>
+              <p>The menu is still in development, but everything will be provided. Bring yourselves and a good appetite.</p>
               <p>If anyone at your table has dietary needs or allergies, please tell us in your reply below so we can plan around them.</p>
             </div></div>
           </div>
@@ -945,7 +944,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
           Add to Calendar (.ics)
         </button>
-        <span class="cal-note" id="icsNote" role="status" aria-live="polite">Wednesday 21 April 2027, 3:00 pm onwards</span>
+        <span class="cal-note" id="icsNote" role="status" aria-live="polite">Wednesday 21 April 2027, 5:00 pm onwards</span>
       </div>
     </div>
   </section>
@@ -1029,21 +1028,10 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
                     <input id="dietary" name="dietary" type="text" enterkeyhint="next" maxlength="300" placeholder="e.g. Nut allergy, vegetarian">
                   </div>
                   <div class="field">
-                    <label for="bringing">Bringing something? <span class="opt">(optional)</span></label>
-                    <input id="bringing" name="bringing" type="text" enterkeyhint="next" maxlength="300" placeholder="A bottle of wine, an unleavened side, a dessert">
+                    <label for="bringing">A drink I will drink if available <span class="opt">(optional)</span></label>
+                    <input id="bringing" name="bringing" type="text" enterkeyhint="next" maxlength="300" placeholder="e.g. A particular wine, sparkling water">
                   </div>
                 </fieldset>
-              </div>
-            </div>
-
-            <!-- Note: shown for both paths once a choice is made -->
-            <div class="collapse" id="noteWrap" hidden inert aria-hidden="true">
-              <div class="collapse-inner">
-                <div class="field">
-                  <label for="note" id="noteLabel">Leave a warm note for the hosts (optional)</label>
-                  <textarea id="note" name="note" maxlength="1000" rows="4"></textarea>
-                  <p class="hint">Tip: press Ctrl or ⌘ + Enter to send.</p>
-                </div>
               </div>
             </div>
 
@@ -1088,7 +1076,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
 
 <footer class="foot">
   <hr class="hairline" style="max-width:6rem;margin:0 auto">
-  <p class="sign">We look forward to the table with you.</p>
+  <p class="sign">We look forward to celebrating with you.</p>
   <small>Eltham, Victoria · April 2027</small>
 </footer>
 
@@ -1105,10 +1093,10 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
   const EVENT = {
     title: 'A Night to Be Much Observed',
     location: '28 Silver St, Eltham VIC 3095, Australia',
-    startUTC:  Date.UTC(2027, 3, 21, 5, 0, 0),   // 3:00 pm AEST — guests may arrive
+    startUTC:  Date.UTC(2027, 3, 21, 7, 0, 0),   // 5:00 pm AEST — guests may arrive
     endUTC:    Date.UTC(2027, 3, 21, 11, 0, 0),  // 9:00 pm AEST
     sunsetUTC: Date.UTC(2027, 3, 21, 7, 45, 0),  // 5:45 pm AEST — countdown target
-    description: 'First Night of Unleavened Bread. Arrive after 3pm. Sunset 5:45pm. Meal begins 6pm. Chic but comfortable; children are warmly welcome.'
+    description: 'First Night of Unleavened Bread. Arrive after 5pm. Sunset 5:45pm. Meal begins 6pm. Chic but comfortable; children are warmly welcome.'
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -1176,7 +1164,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
   /* ----------------------------------------------------------------------
      Countdown
      ---------------------------------------------------------------------- */
-  const cd = { d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), row: $('#countRow'), done: $('#countDone') };
+  const cd = { d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), s: $('#cd-s'), row: $('#countRow'), done: $('#countDone') };
   const tick = () => {
     const now = Date.now();
     const ms = EVENT.sunsetUTC - now;
@@ -1194,9 +1182,10 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
     cd.d.textContent = String(days);
     cd.h.textContent = String(hours).padStart(2, '0');
     cd.m.textContent = String(mins).padStart(2, '0');
+    cd.s.textContent = String(Math.floor((ms % 6e4) / 1e3)).padStart(2, '0');
   };
   tick();
-  setInterval(tick, 15000);
+  setInterval(tick, 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
   /* ----------------------------------------------------------------------
@@ -1276,9 +1265,6 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
   const nameEl = $('#name');
   const radios = $$('input[name="attending"]', form);
   const yesWrap = $('#yesWrap');
-  const noteWrap = $('#noteWrap');
-  const noteEl = $('#note');
-  const noteLabel = $('#noteLabel');
   const submitBtn = $('#submit');
   const submitLabel = $('.btn-label', submitBtn);
   const statusEl = $('#formStatus');
@@ -1290,7 +1276,6 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
 
   // Start with attendance-specific controls fully inert
   setControlsDisabled(yesWrap, true);
-  setControlsDisabled(noteWrap, true);
 
   const openCollapse = el => {
     if (!el.hidden && el.classList.contains('open')) return;
@@ -1327,10 +1312,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
   const applyBranch = value => {
     const yes = value === 'yes';
     setLabel(yes ? 'Confirm Attendance' : 'Send Regrets');
-    noteLabel.textContent = yes ? 'Optional note, or a song or hymn request' : 'Leave a warm note for the hosts (optional)';
-    noteEl.placeholder = yes ? 'A song, a story, a hope for the evening…' : 'Wishing you a beautiful evening…';
     if (yes) openCollapse(yesWrap); else closeCollapse(yesWrap);
-    openCollapse(noteWrap);
   };
 
   radios.forEach(r => r.addEventListener('change', () => {
@@ -1429,9 +1411,6 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); o
         t.dispatchEvent(new Event('change', { bubbles: true }));
       }
       focusNext(t);
-    } else if (t.tagName === 'TEXTAREA' && (e.metaKey || e.ctrlKey)) {
-      e.preventDefault();
-      form.requestSubmit();
     }
   });
 
